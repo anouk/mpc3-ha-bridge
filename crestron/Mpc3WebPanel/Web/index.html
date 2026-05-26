@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c0e12">
+  <title>MPC3 Panel</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="hdr">
+    <h1 id="page-title">MPC3 Panel</h1>
+    <div class="status" id="status">
+      <span class="dot" id="conn-dot"></span>
+      <span id="conn-text">connecting&hellip;</span>
+      <button class="gear" id="cfg-open" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.07-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.03 7.03 0 0 0-1.69-.98l-.38-2.65A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.5.42l-.38 2.65c-.61.24-1.18.57-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64L4.57 11c-.04.32-.07.65-.07.98s.03.66.07.98L2.46 14.6a.5.5 0 0 0-.12.64l2 3.46c.14.24.43.34.61.22l2.49-1c.51.41 1.08.74 1.69.98l.38 2.65c.05.24.26.42.5.42h4c.24 0 .45-.18.5-.42l.38-2.65c.61-.24 1.18-.57 1.69-.98l2.49 1c.18.12.47.02.61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="panel" aria-label="MPC3-302 panel mirror">
+    <div class="panel-inner">
+
+      <div class="btn-grid">
+        <button class="btn col-l" data-name="btn01"><span class="led"></span><span class="num">1</span><span class="lbl" id="lbl-btn01"></span></button>
+        <button class="btn col-r" data-name="btn06"><span class="led"></span><span class="num">6</span><span class="lbl" id="lbl-btn06"></span></button>
+
+        <button class="btn col-l" data-name="btn02"><span class="led"></span><span class="num">2</span><span class="lbl" id="lbl-btn02"></span></button>
+        <button class="btn col-r" data-name="btn07"><span class="led"></span><span class="num">7</span><span class="lbl" id="lbl-btn07"></span></button>
+
+        <button class="btn col-l" data-name="btn03"><span class="led"></span><span class="num">3</span><span class="lbl" id="lbl-btn03"></span></button>
+        <button class="btn col-r" data-name="btn08"><span class="led"></span><span class="num">8</span><span class="lbl" id="lbl-btn08"></span></button>
+
+        <button class="btn col-l" data-name="btn04"><span class="led"></span><span class="num">4</span><span class="lbl" id="lbl-btn04"></span></button>
+        <button class="btn col-r" data-name="btn09"><span class="led"></span><span class="num">9</span><span class="lbl" id="lbl-btn09"></span></button>
+
+        <button class="btn col-l" data-name="btn05"><span class="led"></span><span class="num">5</span><span class="lbl" id="lbl-btn05"></span></button>
+        <button class="btn col-r" data-name="btn10"><span class="led"></span><span class="num">10</span><span class="lbl" id="lbl-btn10"></span></button>
+      </div>
+
+      <div class="right-cluster">
+        <button class="btn-icon btn-power" data-name="power" aria-label="Power">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M12 3v9M7.2 6.2a7 7 0 1 0 9.6 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="lbl-icon" id="lbl-power"></span>
+        </button>
+
+        <div class="knob-wrap" aria-label="Volume">
+          <svg class="knob-arc" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="arc-bg"   cx="60" cy="60" r="52" pathLength="100"
+                    fill="none" stroke-linecap="butt" stroke-width="3"
+                    transform="rotate(-90 60 60)"/>
+            <circle class="arc-fill" cx="60" cy="60" r="52" pathLength="100"
+                    fill="none" stroke-linecap="round" stroke-width="3"
+                    stroke-dasharray="0 100"
+                    transform="rotate(-90 60 60)"/>
+          </svg>
+          <div class="knob"><div class="knob-inner"></div></div>
+          <div class="vol-readout"><span id="vol-num">--</span><small>%</small></div>
+          <div class="spk spk-l" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/></svg>
+          </div>
+          <div class="spk spk-r" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z M16 8a5 5 0 0 1 0 8" fill="currentColor"/></svg>
+          </div>
+          <button class="vol-step vol-down" data-vol="-5" aria-label="Volume down">&ndash;</button>
+          <button class="vol-step vol-up"   data-vol="+5" aria-label="Volume up">+</button>
+        </div>
+
+        <button class="btn-icon btn-mute" data-name="mute" aria-label="Mute">
+          <svg viewBox="0 0 24 24" class="ico"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8l5 8M21 8l-5 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+          <span class="lbl-icon" id="lbl-mute"></span>
+        </button>
+      </div>
+
+      <div class="brand">
+        <span class="brand-l">CRESTRON</span>
+        <span class="brand-r">MPC3-302</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ftr">
+    <span>http://&lt;mpc3&gt;:8080</span>
+  </footer>
+
+  <dialog id="cfg-dialog">
+    <form method="dialog" id="cfg-form">
+      <h3>Settings</h3>
+      <label class="cfg-row">
+        <span>Title</span>
+        <input type="text" id="cfg-title" maxlength="60">
+      </label>
+      <fieldset class="cfg-grid">
+        <legend>Button labels</legend>
+        <label><span>Power</span><input type="text" name="power" maxlength="24"></label>
+        <label><span>Mute</span><input type="text" name="mute" maxlength="24"></label>
+        <label><span>1</span><input type="text" name="btn01" maxlength="24"></label>
+        <label><span>2</span><input type="text" name="btn02" maxlength="24"></label>
+        <label><span>3</span><input type="text" name="btn03" maxlength="24"></label>
+        <label><span>4</span><input type="text" name="btn04" maxlength="24"></label>
+        <label><span>5</span><input type="text" name="btn05" maxlength="24"></label>
+        <label><span>6</span><input type="text" name="btn06" maxlength="24"></label>
+        <label><span>7</span><input type="text" name="btn07" maxlength="24"></label>
+        <label><span>8</span><input type="text" name="btn08" maxlength="24"></label>
+        <label><span>9</span><input type="text" name="btn09" maxlength="24"></label>
+        <label><span>10</span><input type="text" name="btn10" maxlength="24"></label>
+      </fieldset>
+      <menu>
+        <button value="cancel" type="submit">Cancel</button>
+        <button value="save"   type="submit" id="cfg-save">Save</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

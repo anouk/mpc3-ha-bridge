@@ -1,0 +1,23 @@
+# Crestron build output
+**/bin/
+**/obj/
+*.cpz
+*.cpz3
+*.lpz
+*.user
+*.tsbuildinfo
+
+# IDE
+.vs/
+.idea/
+*.suo
+*.csproj.user
+
+# Local config (secrets)
+crestron/Mpc3HaBridge/appsettings.json
+web-remote/config.js
+
+# BuildForLoop.ps1 transient markers
+.build.lock
+.build.log
+.build.done
